@@ -7,3 +7,5 @@
 .peak-label{display:flex;justify-content:space-between;gap:8px;margin-top:12px;color:var(--muted);font-size:9px}.peak-label output{color:var(--gold)}.peak-meter{height:8px;margin-top:5px;background:#070c1c;border:1px solid #53618f;overflow:hidden}.peak-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#58c78c,#f4d66c,#ed7891)}.peak-meter i.clipping{background:#ff3f62;box-shadow:0 0 8px #ff3f62}
 
 .gain-steps{padding-left:22px;color:#dce5ff;font-size:11px;line-height:1.7}.gain-steps li{padding:4px 0}.gain-steps b{color:var(--gold)}.gain-result{display:block;margin-top:12px;padding:10px;background:#111831;border-left:3px solid var(--mint);color:var(--mint);font-size:10px;line-height:1.6}
+
+.eq-lab-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px;background:#111831;border:2px solid #596a9b;margin:12px 0}.eq-lab-controls label{font-size:10px;color:var(--mint)}.eq-lab-controls output{float:right;color:var(--gold)}.eq-lab-controls input{margin-top:12px}@media(max-width:600px){.eq-lab-controls{grid-template-columns:1fr;gap:8px}}

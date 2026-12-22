@@ -20,6 +20,7 @@ Open the published GitHub Pages site on a modern browser. The current build gene
 - Individual aligned mono WAV stem exports
 - Guided World 01 listening lesson and practical kick/bass balance challenge
 - Guided gain-staging lesson with an interactive headroom exercise
+- EQ lab linked to the real pad-channel peaking EQ, with frequency, gain, Q, bypass comparison and an audible challenge
 - Practice missions, XP and eight learning worlds
 
 ## Audio and learning notes
