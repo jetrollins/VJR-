@@ -2,12 +2,23 @@
 
 A retro 8-bit mixing academy and interactive audio-mixing playground.
 
-## Run locally
+## Try the current browser build
 
-Open `index.html` in a modern browser. If your browser restricts local audio loading, run a local server from this folder with `python3 -m http.server 8000` and visit `http://localhost:8000`.
+Open the published GitHub Pages site on a modern browser. The current web prototype generates six synthetic practice parts locally in the browser; it does not yet include the original downloadable WAV stem pack.
 
-## Project
+## Features in this prototype
 
-Studio Zero contains an interactive multitrack mixing desk, EQ and compression controls, room sends, kick-triggered bass ducking, A/B processing, WAV export, and progressive mixing lessons and missions.
+- Six synchronised synthetic practice parts
+- Per-channel level and pan
+- Peaking EQ plus low/high shelves
+- Compressor threshold, ratio, attack and release
+- Shared room send
+- Interactive EQ graph
+- Mute, solo and fade automation
+- A/B processed/bypassed comparison
+- Offline stereo WAV mix export
+- Mixing missions, XP and eight learning worlds
 
-The practice stems are original synthetic demo material. See `assets/STEMS-LICENSE.txt` for their reuse terms.
+## Notes
+
+This is an early test build. The browser mixing engine and controls have not yet had full cross-device testing. The original v1.6 WAV stem assets still need to be added to the repository.
