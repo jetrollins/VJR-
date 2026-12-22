@@ -4,21 +4,30 @@ A retro 8-bit mixing academy and interactive audio-mixing playground.
 
 ## Try the current browser build
 
-Open the published GitHub Pages site on a modern browser. The current web prototype generates six synthetic practice parts locally in the browser; it does not yet include the original downloadable WAV stem pack.
+Open the published GitHub Pages site on a modern browser. The current build generates six original synthetic practice parts locally in the browser. No audio is uploaded.
 
-## Features in this prototype
+## Working features
 
-- Six synchronised synthetic practice parts
-- Per-channel level and pan
-- Peaking EQ plus low/high shelves
-- Compressor threshold, ratio, attack and release
-- Shared room send
+- Six synchronised original practice parts
+- Per-channel level, pan, peaking EQ, low/high shelves and compression
 - Interactive EQ graph
+- Shared room reverb send
 - Mute, solo and fade automation
+- Kick-envelope-triggered ducking on the bass channel, with depth and release controls
 - A/B processed/bypassed comparison
 - Offline stereo WAV mix export
-- Mixing missions, XP and eight learning worlds
+- Individual aligned mono WAV stem exports
+- Guided World 01 listening lesson and practical kick/bass balance challenge
+- Practice missions, XP and eight learning worlds
 
-## Notes
+## Audio and learning notes
 
-This is an early test build. The browser mixing engine and controls have not yet had full cross-device testing. The original v1.6 WAV stem assets still need to be added to the repository.
+The synthetic parts are designed for learning signal flow and basic mix decisions. They are not a substitute for professionally recorded multitracks; richer, musically realistic source sessions are a planned next development step.
+
+Mission checks are practice prompts. They cannot objectively judge sound quality. Listen, compare, and explain your decisions.
+
+The external practice links in the site have their own usage terms. Free access does not automatically grant redistribution or commercial-use rights.
+
+## Testing status
+
+This is an active development build. Test playback, export and touch controls on current desktop and mobile browsers before relying on it for production work.
