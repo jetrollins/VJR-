@@ -9,7 +9,7 @@ function rank(){return xp>=900?'ELITE':xp>=650?'MASTER':xp>=450?'LEAD':xp>=300?'
 function hud(){ $('xp').textContent=String(xp).padStart(3,'0');$('rank').textContent=rank();try{localStorage.setItem('studio-zero-progress',JSON.stringify({xp,done}))}catch{} }
 function makeAudio(){
  const rate=48000,N=rate*duration;
- return specs.map((_,i)=>{const b=new AudioBuffer({length:N,numberOfChannels:1,sampleRate:rate}),d=b.getChannelData(0);
+ return specs.map((_,i)=>{const b=ac.createBuffer(1,N,rate),d=b.getChannelData(0);
  for(let n=0;n<N;n++){let t=n/rate,beat=t*112/60,phase=beat%1,bar=Math.floor(beat/4);
  if(i===0){if(phase<.22){let env=Math.exp(-phase*24),f=48+110*Math.exp(-phase*28);d[n]=Math.sin(2*Math.PI*f*t)*env*.9}}
  if(i===1){if(Math.abs(phase-.5)<.035){let env=Math.exp(-Math.abs(phase-.5)*90);d[n]=(Math.random()*2-1)*env*.38}}

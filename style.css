@@ -9,3 +9,23 @@
 .gain-steps{padding-left:22px;color:#dce5ff;font-size:11px;line-height:1.7}.gain-steps li{padding:4px 0}.gain-steps b{color:var(--gold)}.gain-result{display:block;margin-top:12px;padding:10px;background:#111831;border-left:3px solid var(--mint);color:var(--mint);font-size:10px;line-height:1.6}
 
 .eq-lab-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px;background:#111831;border:2px solid #596a9b;margin:12px 0}.eq-lab-controls label{font-size:10px;color:var(--mint)}.eq-lab-controls output{float:right;color:var(--gold)}.eq-lab-controls input{margin-top:12px}@media(max-width:600px){.eq-lab-controls{grid-template-columns:1fr;gap:8px}}
+
+/* DAW-style studio console */
+#mixer{background:linear-gradient(180deg,#202b3c,#151e2b);border:2px solid #62788a;box-shadow:0 10px 30px #050910;margin-top:10px}
+#mixer h2{font-size:clamp(20px,3vw,28px);letter-spacing:1px;color:#e7edf2}
+.transport{background:#0c1420;border:1px solid #45596b;padding:9px}
+.master,.sidechain,.timeline{background:#0c1420;border-color:#45596b}
+.tracks{grid-template-columns:repeat(6,minmax(150px,1fr));gap:7px;align-items:stretch}
+.track{background:linear-gradient(180deg,#29394a,#182534);border:1px solid #536a7e;padding:9px;min-width:0}
+.track-top{display:block}.track-name{font-size:12px;color:#f2f5f7}.track-buttons{margin-top:8px}
+.track-controls{display:flex;flex-direction:column;gap:8px}
+.ctrl{background:#111c29;border:1px solid #34495b;padding:7px}
+.ctrl label{font-size:9px;color:#9fb4c3}.ctrl output{color:#e5c77a}
+.ctrl:has(input.vol){order:-1;min-height:185px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#172534,#263746,#172534);border:1px solid #52697b}
+.ctrl:has(input.vol) label{width:100%;font-size:10px;color:#e7edf2}
+.ctrl input.vol{width:34px;height:125px;margin:5px auto 0;writing-mode:vertical-lr;direction:rtl;accent-color:#d6e4e8;touch-action:pan-y}
+.ctrl:has(input.vol):after{content:'CHANNEL LEVEL';font-size:8px;color:#9fb4c3;letter-spacing:1px}
+.channel-visuals{grid-template-columns:1fr;gap:6px}.eq-plot{height:90px}
+.gr-wrap{padding:7px}.automation{font-size:8px;line-height:1.4}
+@media(max-width:900px){.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrl:has(input.vol){min-height:165px}.ctrl input.vol{height:110px}.master{grid-template-columns:1fr 1fr}.transport button{flex:1}.track{padding:7px}}
