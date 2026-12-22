@@ -9,7 +9,8 @@ Open the published GitHub Pages site on a modern browser. The current build gene
 ## Working features
 
 - Six synchronised original practice parts
-- Per-channel level, pan, peaking EQ, low/high shelves and compression
+- Per-channel input trim, post-processing fader, pan, peaking EQ, low/high shelves and compression
+- Live per-channel peak meters in dBFS and compressor gain-reduction meters
 - Interactive EQ graph
 - Shared room reverb send
 - Mute, solo and fade automation
@@ -18,6 +19,7 @@ Open the published GitHub Pages site on a modern browser. The current build gene
 - Offline stereo WAV mix export
 - Individual aligned mono WAV stem exports
 - Guided World 01 listening lesson and practical kick/bass balance challenge
+- Guided gain-staging lesson with an interactive headroom exercise
 - Practice missions, XP and eight learning worlds
 
 ## Audio and learning notes
