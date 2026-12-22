@@ -4,8 +4,9 @@ const specs=[['Kick','DRUMS'],['Snare','DRUMS'],['Hi-hats','DRUMS'],['Bass','LOW
 const defaults=[78,68,52,68,46,52], sends=[0,4,2,0,16,12];
 const S=specs.map((n,i)=>({name:n[0],vol:defaults[i],trim:0,pan:[0,0,0,0,-12,12][i],freq:180,gain:0,lowGain:0,highGain:0,threshold:-24,ratio:2.5,attack:12,release:160,send:sends[i],mute:false,solo:false,auto:false}));
 let ac=null,buffs=[],nodes=[],sources=[],playing=false,raf=0,started=0,duration=32,bypass=false,xp=0,done={},sc=false,depth=4,rel=180;
+try{const progress=JSON.parse(localStorage.getItem('studio-zero-progress')||'null');if(progress&&Number.isFinite(progress.xp)){xp=Math.max(0,progress.xp);done=progress.done&&typeof progress.done==='object'?progress.done:{}}}catch{}
 function rank(){return xp>=900?'ELITE':xp>=650?'MASTER':xp>=450?'LEAD':xp>=300?'SENIOR':xp>=180?'MIX':xp>=90?'JUNIOR':xp>=30?'ASSISTANT':'TRAINEE'}
-function hud(){ $('xp').textContent=String(xp).padStart(3,'0');$('rank').textContent=rank() }
+function hud(){ $('xp').textContent=String(xp).padStart(3,'0');$('rank').textContent=rank();try{localStorage.setItem('studio-zero-progress',JSON.stringify({xp,done}))}catch{} }
 function makeAudio(){
  const rate=48000,N=rate*duration;
  return specs.map((_,i)=>{const b=new AudioBuffer({length:N,numberOfChannels:1,sampleRate:rate}),d=b.getChannelData(0);
