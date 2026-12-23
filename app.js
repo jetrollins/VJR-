@@ -92,3 +92,21 @@ $('gain-check').onclick=()=>{const m=window._sz;if(!m||!m.metered){$('gain-resul
  document.getElementById('back-brief').addEventListener('click',()=>{stop();screen('brief')});
  screen('title');
 })();
+
+
+/* Contextual engineer help bubbles on the console */
+(function(){
+ const panel=document.getElementById('console-help'),toggle=document.getElementById('help-toggle'),close=document.getElementById('help-close'),copy=document.getElementById('help-copy');
+ if(!panel||!toggle||!close||!copy)return;
+ const guides={
+ overview:['Start by listening.','Press PLAY SESSION and listen to the complete arrangement before changing anything. Notice what carries the groove, what provides the harmony, and what needs to stay clear. Make one move at a time and compare.'],
+ fader:['Channel faders — balance.','A fader changes how loud that channel is in the mix. Start with the most important elements, usually kick and bass here. Pull a fader down to make a part quieter; push it up to bring it forward. Keep checking the whole mix, not just the soloed channel.'],
+ eq:['EQ — change the tone.','Frequency chooses which part of the sound you affect. Gain cuts or boosts that area. Q controls how wide or narrow the change is. Try a small cut first, then bypass the EQ to hear whether it genuinely helped.'],
+ dynamics:['Compression — control movement.','Threshold sets when compression starts. Ratio sets how strongly peaks are reduced. Attack controls how quickly it reacts; release controls how quickly it lets go. Listen for steadier dynamics without flattening the life out of the sound.'],
+ space:['Pan and room send — place sounds.','Pan moves a channel left or right. Room send feeds it into the shared reverb. Keep kick and bass centred as a starting point; use small moves on supporting parts to create space.']
+ };
+ function show(key){const g=guides[key]||guides.overview;copy.innerHTML='<b>'+g[0]+'</b><p>'+g[1]+'</p>';panel.querySelectorAll('[data-help]').forEach(b=>b.classList.toggle('active',b.dataset.help===key))}
+ toggle.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('active',open);if(open)show('overview')});
+ close.addEventListener('click',()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.classList.remove('active')});
+ panel.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.help)));
+})();

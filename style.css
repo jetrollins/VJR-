@@ -123,3 +123,20 @@
  #mixer .tracks{overflow-x:auto;scroll-snap-type:x mandatory}
  #mixer .track{flex:0 0 78vw;max-width:300px}
 }
+
+
+/* Small, optional contextual help bubbles — never cover the full desk */
+.help-toggle{padding:9px 12px;background:#172c3a;color:#a6f3c1;border:1px solid #83a6ad;border-bottom:3px solid #405f6a;font:900 10px ui-monospace,monospace;letter-spacing:.5px}
+.help-toggle.active{background:#f8df72;color:#182233}
+.console-help{position:relative;z-index:5;margin:10px 0 14px;padding:12px;background:linear-gradient(145deg,#243b4b,#142534);border:2px solid #8ee6a5;box-shadow:5px 5px #070d17;max-width:780px}
+.console-help[hidden]{display:none!important}
+.help-head{display:flex;justify-content:space-between;align-items:center;color:#f8df72;font-size:10px;letter-spacing:1.5px}
+.help-head button{background:transparent;color:#fff;font-size:24px;line-height:1;padding:0 5px}
+.help-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
+.help-tabs button{padding:7px 9px;background:#0e1925;color:#b8c9d2;border:1px solid #526b7b;font:9px ui-monospace,monospace}
+.help-tabs button.active{background:#8ee6a5;color:#122235;border-color:#d6f6dd}
+.help-copy{padding:10px 12px;background:#0e1925;border-left:3px solid #f8df72}
+.help-copy b{color:#f8df72;font-size:12px}
+.help-copy p{margin:6px 0 0;color:#e0e9ef;font-size:11px;line-height:1.6}
+.help-nudge{margin-top:8px;color:#91a9b7;font-size:8px;letter-spacing:.5px}
+@media(max-width:620px){.help-toggle{flex:1}.help-tabs button{flex:1 1 28%}.console-help{margin:8px 0}}
