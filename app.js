@@ -58,27 +58,35 @@ showLesson();
 /* WORLD 02 — practical EQ lab, linked to the pad channel's real peaking EQ */
 function audioCheck(){
  try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)throw new Error('Web Audio is not supported in this browser.');
-  if(!ac)ac=new AudioCtx();
-  // Call resume and start the oscillator directly inside the tap gesture.
-  const resume=ac.resume();
-  const osc=ac.createOscillator(),gain=ac.createGain();
-  osc.type='sine';osc.frequency.value=440;
-  gain.gain.value=0.0001;
-  osc.connect(gain);gain.connect(ac.destination);
-  const now=ac.currentTime;
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.linearRampToValueAtTime(0.18,now+0.08);
-  gain.gain.setValueAtTime(0.18,now+0.65);
-  gain.gain.linearRampToValueAtTime(0.0001,now+0.8);
-  osc.start(now);osc.stop(now+0.85);
-  $('status').textContent='TEST TONE TRIGGERED · AUDIO CONTEXT: '+ac.state.toUpperCase();
-  Promise.resolve(resume).then(()=>{
-   $('status').textContent='TEST TONE SENT TO SPEAKERS · AUDIO CONTEXT: '+ac.state.toUpperCase();
-  }).catch(e=>{$('status').textContent='AUDIO RESUME FAILED · '+e.message});
-  osc.onended=()=>{gain.disconnect();osc.disconnect()};
- }catch(e){$('status').textContent='AUDIO CHECK FAILED · '+e.message}
+  // Test the phone's ordinary media playback path, independently of Web Audio.
+  // This distinguishes an iOS/browser output issue from the mixing engine.
+  const rate=44100,seconds=1.2,samples=Math.floor(rate*seconds);
+  const buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer);
+  const write=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))};
+  write(0,'RIFF');view.setUint32(4,36+samples*2,true);write(8,'WAVE');write(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+  write(36,'data');view.setUint32(40,samples*2,true);
+  for(let i=0;i<samples;i++){
+   const fade=Math.min(1,i/(rate*.04),(samples-i)/(rate*.08));
+   const sample=Math.sin(2*Math.PI*440*i/rate)*0.55*Math.max(0,fade);
+   view.setInt16(44+i*2,Math.round(sample*32767),true);
+  }
+  const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
+  const player=new Audio();
+  player.setAttribute('playsinline','');
+  player.volume=1;
+  player.src=url;
+  $('status').textContent='MEDIA OUTPUT TEST · STARTING 440 Hz TONE…';
+  const result=player.play();
+  if(!result||!result.then){$('status').textContent='MEDIA TEST REQUESTED · '+navigator.userAgent;return}
+  result.then(()=>{
+   $('status').textContent='MEDIA TEST PLAYING · IF YOU HEAR THIS, PHONE OUTPUT WORKS; MIX ENGINE NEEDS SEPARATE FIX';
+  }).catch(e=>{
+   $('status').textContent='MEDIA PLAYBACK BLOCKED · '+e.name+': '+e.message+' · CHECK SAFARI SOUND/OUTPUT';
+  });
+  player.onended=()=>{URL.revokeObjectURL(url);player.remove()};
+ }catch(e){$('status').textContent='MEDIA TEST FAILED · '+e.name+': '+e.message}
 }
 $('audio-check').onclick=audioCheck;
 function syncEqLab(){const s=S[4];$('eq-lab-freq').value=s.freq;$('eq-lab-freq-val').textContent=Math.round(s.freq)+' Hz';$('eq-lab-gain').value=s.gain;$('eq-lab-gain-val').textContent=s.gain.toFixed(1)+' dB';$('eq-lab-q').value=s.q;$('eq-lab-q-val').textContent=s.q.toFixed(1);$('eq-lab-bypass').textContent=eqLabBypass?'EQ · BYPASSED':'EQ · ACTIVE';$('eq-lab-bypass').classList.toggle('active',eqLabBypass);if(ac){nodes[4].eq.gain.setTargetAtTime(eqLabBypass?0:s.gain,ac.currentTime,.02)}}
