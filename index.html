@@ -4,6 +4,20 @@
 <header><div><div class="logo">★ STUDIO ZERO ★</div><div class="sub">THE MIX ENGINEER TRAINING PROGRAMME</div></div><div class="hud"><span>XP <b id="xp">000</b></span><span>RANK <b id="rank">TRAINEE</b></span></div></header>
 <section class="hero"><div class="eyebrow">WORLD 01 · STUDIO TRAINEE</div><h1>NEON AFTER HOURS</h1><p>Learn to listen like an engineer. Start with balance, understand the relationship between kick and bass, then make your first controlled mix decisions.</p><div class="meta"><span>112 BPM</span><span>D MINOR</span><span>8 BARS</span><span>ORIGINAL PRACTICE AUDIO</span></div></section>
 <nav><a href="#world-one">START WORLD 01</a><a href="#gain-stage">GAIN STAGING</a><a href="#eq-lab">EQ LAB</a><a href="#mixer">MIXING CONSOLE</a><a href="#missions">CHALLENGES</a><a href="#academy">LEARNING PATH</a><a href="#resources">PRACTICE LIBRARY</a></nav>
+<section id="game-ui" aria-label="Studio Zero game">
+<div id="title-screen" class="game-screen title-screen">
+ <div class="crt"><div class="title-kicker">A 16-BIT MIX ENGINEER CAREER SIMULATOR</div><div class="pixel-star">★ ★ ★</div><h1>STUDIO<br>ZERO</h1><div class="title-rule"></div><p class="title-sub">FROM BEDROOM BEGINNER<br>TO PROFESSIONAL MIX ENGINEER</p><div class="title-art"><div class="pixel-window"></div><div class="pixel-speakers"><i></i><i></i></div><div class="pixel-console"></div><div class="pixel-plant">♣</div></div><div class="title-meta">PRESS START TO BEGIN YOUR CAREER</div><button id="start-game" class="arcade-button">▶ START GAME</button><div class="title-foot">© STUDIO ZERO · WORLD 01: NEON AFTER HOURS</div></div>
+</div>
+<div id="briefing-screen" class="game-screen briefing-screen" hidden>
+ <div class="game-topline"><span>STUDIO ZERO // JOB TERMINAL</span><span>WORLD 01 · JOB 001</span></div>
+ <div class="brief-card"><div class="brief-stamp">NEW SESSION</div><div class="eyebrow">CLIENT MIX REQUEST · ELECTRONIC</div><h2>NEON AFTER HOURS</h2><p class="brief-intro">A local electronic artist has sent you a six-track session. They need a solid first mix before the weekend showcase.</p><div class="brief-grid"><div><span>CLIENT</span><b>Nova Arcade</b></div><div><span>STYLE</span><b>Melodic electronic</b></div><div><span>TEMPO</span><b>112 BPM</b></div><div><span>KEY</span><b>D minor</b></div></div><div class="brief-objective"><div class="eyebrow">YOUR BRIEF</div><h3>Build a clear, balanced mix.</h3><p>Start by listening to the whole track. Focus on the relationship between kick and bass. Keep the low end controlled, leave room for the harmony and lead, and make decisions in context.</p><p class="brief-tip">ENGINEER'S NOTE: There is no preset mix. The client wants a groove that feels confident, not a list of technically perfect numbers.</p></div><div class="brief-footer"><span>SESSION FILE · 6 TRACKS · 8 BARS</span><button id="enter-studio" class="arcade-button">ENTER THE STUDIO ▶</button></div></div>
+</div>
+<div id="studio-screen" class="game-screen studio-screen" hidden>
+ <div class="game-topline"><span>STUDIO ZERO // CONTROL ROOM</span><span>JOB 001 · NEON AFTER HOURS</span></div>
+ <div class="studio-toolbar"><button id="back-brief" class="secondary">◀ BRIEF</button><div><b>NEON AFTER HOURS</b><small>112 BPM · D MINOR · 8 BARS</small></div><div class="studio-rank">RANK <b id="studio-rank">TRAINEE</b></div></div>
+ <div id="desk-mount"></div>
+</div>
+</section>
 <main><section id="mixer" class="panel">
 <div class="sectionhead"><div><div class="eyebrow">LIVE SESSION · 112 BPM · 6 CHANNELS</div><h2>STUDIO ZERO · MIXING DESK</h2></div><div class="transport"><button id="play" class="primary">▶ PLAY SESSION</button><button id="audio-check" class="secondary">♪ TEST SOUND</button><button id="stop" class="secondary">■ STOP</button><button id="reset" class="secondary">↺ RESET</button><button id="ab" class="secondary">A/B · PROCESSED</button><button id="export-mix" class="secondary">↓ EXPORT MIX WAV</button></div></div>
 <p class="note">Your studio desk. Press play, then shape the mix using the channel faders, pan, EQ, compression and sends.</p>
