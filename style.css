@@ -29,3 +29,97 @@
 .gr-wrap{padding:7px}.automation{font-size:8px;line-height:1.4}
 @media(max-width:900px){.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrl:has(input.vol){min-height:165px}.ctrl input.vol{height:110px}.master{grid-template-columns:1fr 1fr}.transport button{flex:1}.track{padding:7px}}
+
+
+/* RETRO GAME PRESENTATION — discrete screens, not a scrolling lesson page */
+[hidden]{display:none!important}
+#game-ui{width:100%;min-height:calc(100vh - 36px);padding:8px 0 24px}
+.game-screen{min-height:calc(100vh - 52px);border:3px solid #7783ad;background:#10152c;box-shadow:0 0 0 5px #080b18,0 18px 45px #050713;padding:clamp(14px,3vw,30px);position:relative;overflow:hidden}
+.game-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#9cb5d8 4px)}
+.title-screen{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 28%,#3c416f 0,#1c2344 48%,#0b1022 100%)}
+.crt{position:relative;z-index:1;width:min(100%,760px);min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.title-kicker,.title-meta,.title-foot{font-size:clamp(9px,1.5vw,12px);letter-spacing:2px;color:#a6f3c1}
+.pixel-star{color:var(--gold);font-size:22px;letter-spacing:15px;margin:16px 0 2px;text-shadow:3px 3px #9d476c}
+.title-screen h1{font-size:clamp(58px,12vw,112px);line-height:.78;letter-spacing:-7px;margin:10px 0 20px;color:#f8df72;text-shadow:5px 5px #a64c75,10px 10px #101329}
+.title-rule{width:min(390px,80%);height:4px;background:#8ee6a5;box-shadow:0 0 18px #8ee6a5;margin:4px 0 15px}
+.title-sub{font-size:clamp(10px,2vw,14px);line-height:1.9;letter-spacing:2px;color:#e1e9ff}
+.title-art{height:145px;width:min(440px,90%);position:relative;margin:16px auto 20px;background:linear-gradient(#20294b,#121a31);border:3px solid #65759d;box-shadow:6px 6px #090d1b}
+.pixel-window{position:absolute;left:12%;top:14%;width:76%;height:48%;background:linear-gradient(135deg,#172c51,#41537b);border:5px solid #0b1122;box-shadow:inset 0 0 0 3px #8ee6a5}
+.pixel-window:after{content:"";position:absolute;left:50%;top:0;height:100%;width:4px;background:#111a31;box-shadow:0 25px #111a31}
+.pixel-speakers{position:absolute;bottom:13%;left:9%;display:flex;gap:8px}
+.pixel-speakers i{display:block;width:25px;height:35px;background:#27394a;border:3px solid #91a4bb;box-shadow:inset 0 0 0 5px #101b2b}
+.pixel-console{position:absolute;bottom:10%;left:28%;width:48%;height:35px;background:#657a86;border:4px solid #0b1122;box-shadow:inset 0 -8px #2b4050}
+.pixel-console:after{content:"";position:absolute;left:10%;right:10%;top:6px;height:4px;background:repeating-linear-gradient(90deg,#f8df72 0 5px,transparent 5px 12px)}
+.pixel-plant{position:absolute;right:9%;bottom:12%;font-size:36px;color:#8ee6a5}
+.title-meta{margin:0 0 14px;color:#f8df72}
+.arcade-button{padding:14px 22px;background:#f8df72;color:#171b34;border:0;border-bottom:6px solid #a64c75;box-shadow:0 5px 0 #080b18;font:900 13px ui-monospace,monospace;letter-spacing:1px;cursor:pointer}
+.arcade-button:active{transform:translateY(3px);border-bottom-width:3px}
+.title-foot{font-size:9px;margin-top:24px;color:#8592b9}
+.briefing-screen{background:radial-gradient(ellipse at 80% 5%,#394568,#171e39 55%,#0e1428)}
+.game-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #63769c;color:#8ee6a5;font-size:10px;letter-spacing:1px}
+.brief-card{position:relative;z-index:1;max-width:780px;margin:clamp(18px,5vh,55px) auto;padding:clamp(16px,4vw,34px);background:linear-gradient(145deg,#273454,#1b2542);border:3px solid #7d8eae;box-shadow:9px 9px #080d1c}
+.brief-stamp{position:absolute;right:16px;top:16px;border:2px solid #f8df72;color:#f8df72;padding:6px 9px;font-size:9px;transform:rotate(5deg)}
+.brief-card h2{font-size:clamp(24px,5vw,42px);margin:12px 0;color:#f8df72;text-shadow:3px 3px #9d476c}
+.brief-intro{font-size:14px!important;max-width:600px}
+.brief-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+.brief-grid div{padding:12px;background:#101a30;border:1px solid #5c7191}
+.brief-grid span{display:block;font-size:9px;color:#8ee6a5;margin-bottom:7px}
+.brief-grid b{font-size:12px;color:#f0f3ff}
+.brief-objective{padding:18px;background:#111a30;border-left:4px solid #f8df72}
+.brief-objective h3{font-size:19px;color:#f8df72;margin:8px 0}
+.brief-objective p{font-size:12px;line-height:1.7;color:#dce5ff}
+.brief-tip{padding:10px;background:#222e4c;color:#f8df72!important}
+.brief-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;color:#8ee6a5;font-size:9px}
+.studio-screen{background:radial-gradient(ellipse at top,#253449,#101a27 62%);padding:clamp(8px,1.5vw,18px)}
+.studio-toolbar{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0 14px}
+.studio-toolbar>div:nth-child(2){flex:1}
+.studio-toolbar b{display:block;color:#f8df72;font-size:13px}
+.studio-toolbar small{font-size:9px}
+.studio-rank{font-size:9px;color:#9fb4c3}
+.studio-rank b{display:inline;color:#8ee6a5}
+#desk-mount{position:relative;z-index:1}
+#mixer{margin:0;max-width:none;padding:clamp(8px,1.4vw,16px);background:linear-gradient(180deg,#293c4a,#101b28);border:3px solid #70899a;box-shadow:inset 0 0 0 3px #142332,0 10px 24px #050a12}
+#mixer .sectionhead{align-items:center}
+#mixer h2{font-size:clamp(16px,2.4vw,25px);color:#f1f4f5}
+#mixer>.note{display:none}
+#mixer .transport{display:flex;gap:5px;background:#0a121d;border:2px solid #516879}
+#mixer .transport button{font-size:9px;padding:9px 10px}
+#mixer .timeline{margin:8px 0}
+#mixer .master{grid-template-columns:1fr 1fr 1fr 1fr;padding:9px;background:#101c29;border:2px solid #647d8d}
+#mixer .sidechain{padding:9px;margin:8px 0}
+#mixer .tracks{display:flex;gap:8px;overflow-x:auto;align-items:stretch;padding:5px 2px 12px;scroll-snap-type:x mandatory}
+#mixer .track{flex:1 0 170px;max-width:240px;scroll-snap-align:start;background:linear-gradient(180deg,#344b5a,#192a37);border:2px solid #718a98;padding:8px;box-shadow:inset 0 0 0 2px #152431}
+#mixer .track-top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #708794;padding-bottom:8px}
+#mixer .track-name{font-size:12px;color:#f4f5ee}
+#mixer .track-name em{color:#a6f3c1}
+#mixer .track-buttons{margin-top:0}
+#mixer .tinybtn{padding:6px 7px;font-size:9px}
+#mixer .track-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+#mixer .ctrl{padding:6px;background:#101c27;border:1px solid #506879}
+#mixer .ctrl label{font-size:8px;display:flex;flex-direction:column;gap:3px;min-height:24px}
+#mixer .ctrl output{font-size:9px}
+#mixer .ctrl:has(input.vol){grid-column:1/-1;order:-1;min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#172634,#293f4c,#172634);border:2px solid #718a98}
+#mixer .ctrl:has(input.vol) label{width:100%;display:block;font-size:10px}
+#mixer .ctrl input.vol{width:34px;height:120px;margin:5px auto;writing-mode:vertical-lr;direction:rtl;touch-action:pan-y}
+#mixer .channel-visuals{grid-template-columns:1fr;gap:5px;margin-top:7px}
+#mixer .eq-wrap,#mixer .gr-wrap{padding:6px}
+#mixer .eq-plot{height:66px}
+#mixer .automation{font-size:8px}
+#mixer .legend{font-size:8px}
+#mixer .export{font-size:8px}
+@media(max-width:620px){
+ #game-ui{padding:0}
+ .game-screen{min-height:calc(100dvh - 20px);padding:12px}
+ .crt{min-height:calc(100dvh - 100px)}
+ .brief-card{margin:20px auto}
+ .brief-grid{grid-template-columns:1fr 1fr}
+ .brief-stamp{position:static;display:inline-block;transform:none;margin-bottom:8px}
+ #mixer .sectionhead{display:block}
+ #mixer .transport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+ #mixer .transport button{width:100%}
+ #mixer .master{grid-template-columns:1fr 1fr}
+ #mixer .sidechain{grid-template-columns:1fr 1fr}
+ #mixer .sidechain>div:first-child{grid-column:1/-1}
+ #mixer .tracks{overflow-x:auto;scroll-snap-type:x mandatory}
+ #mixer .track{flex:0 0 78vw;max-width:300px}
+}

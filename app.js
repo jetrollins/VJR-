@@ -74,3 +74,21 @@ $('sc-rel').oninput=e=>{rel=+e.target.value;$('sc-rel-val').textContent=rel+' ms
 
 $('gain-play').onclick=()=>{ $('gain-result').textContent='Measuring channel peaks…';play().catch(e=>$('gain-result').textContent='Playback error: '+e.message) };
 $('gain-check').onclick=()=>{const m=window._sz;if(!m||!m.metered){$('gain-result').textContent='Play the arrangement first so the meters can measure the signal.';return}const kick=m.peakDb[0],bass=m.peakDb[3],ok=kick<=-6&&kick>=-24&&bass<=-6&&bass>=-24;if(ok){if(!done.gain){done.gain=true;xp+=50;hud()}$('gain-result').textContent='✓ Headroom exercise complete. Kick '+kick.toFixed(1)+' dBFS · Bass '+bass.toFixed(1)+' dBFS. This checks the practice target only; use your ears and inspect peaks at the relevant points in your own signal chain.'}else{$('gain-result').textContent='Adjust INPUT TRIM on kick and bass, play again, then check. Practice target: both peaks between −24 and −6 dBFS. Current kick '+kick.toFixed(1)+' dBFS · bass '+bass.toFixed(1)+' dBFS.'}};
+
+
+/* GAME FLOW — separate title, mission briefing and mixing desk screens */
+(function(){
+ const title=document.getElementById('title-screen'),brief=document.getElementById('briefing-screen'),studio=document.getElementById('studio-screen');
+ const mixer=document.getElementById('mixer'),mount=document.getElementById('desk-mount');
+ if(!title||!brief||!studio||!mixer||!mount)return;
+ mount.appendChild(mixer);
+ const main=document.querySelector('main');
+ if(main){[...main.children].forEach(el=>{if(el!==mixer)el.hidden=true});}
+ const header=document.querySelector('.shell>header'),hero=document.querySelector('.hero'),nav=document.querySelector('.shell>nav'),footer=document.querySelector('footer');
+ if(header)header.hidden=true;if(hero)hero.hidden=true;if(nav)nav.hidden=true;if(footer)footer.hidden=true;
+ function screen(which){title.hidden=which!=='title';brief.hidden=which!=='brief';studio.hidden=which!=='studio';window.scrollTo(0,0);if(which==='studio'){document.getElementById('studio-rank').textContent=document.getElementById('rank').textContent;}}
+ document.getElementById('start-game').addEventListener('click',()=>screen('brief'));
+ document.getElementById('enter-studio').addEventListener('click',()=>screen('studio'));
+ document.getElementById('back-brief').addEventListener('click',()=>{stop();screen('brief')});
+ screen('title');
+})();
