@@ -140,3 +140,57 @@
 .help-copy p{margin:6px 0 0;color:#e0e9ef;font-size:11px;line-height:1.6}
 .help-nudge{margin-top:8px;color:#91a9b7;font-size:8px;letter-spacing:.5px}
 @media(max-width:620px){.help-toggle{flex:1}.help-tabs button{flex:1 1 28%}.console-help{margin:8px 0}}
+
+
+/* MOBILE DEVICE MODE — detected in app.js, refreshed after rotation */
+.device-mode{display:inline-block;padding:6px 8px;border:1px solid #8ee6a5;background:#102331;color:#a6f3c1;font-size:8px;letter-spacing:.7px}
+.mobile-device #game-ui{min-height:100dvh}
+.mobile-device .studio-screen{min-height:100dvh}
+.mobile-device #mixer{width:100%;min-width:0}
+.mobile-device #mixer .track{min-width:0}
+.mobile-device #mixer .tracks{overflow:visible}
+.mobile-device #mixer .track{flex:initial;max-width:none}
+.mobile-device #mixer .transport{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mobile-device #mixer .transport button{min-width:0;padding:8px 4px;font-size:8px}
+.mobile-device #mixer .master{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-device #mixer .master>div:first-child{grid-column:1/-1}
+.mobile-device #mixer .sidechain{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-device #mixer .sidechain>div:first-child{grid-column:1/-1}
+.mobile-portrait #mixer .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mobile-portrait #mixer .track{width:100%;padding:6px}
+.mobile-portrait #mixer .track-controls{grid-template-columns:1fr 1fr}
+.mobile-portrait #mixer .ctrl:has(input.vol){min-height:135px}
+.mobile-portrait #mixer .ctrl input.vol{height:88px}
+.mobile-portrait #mixer .eq-plot{height:54px}
+.mobile-landscape #game-ui{padding:0}
+.mobile-landscape .studio-screen{padding:6px 8px}
+.mobile-landscape .studio-toolbar{gap:8px;padding:4px 0 7px}
+.mobile-landscape .studio-toolbar>div:nth-child(2) b{font-size:10px}
+.mobile-landscape .studio-toolbar>div:nth-child(2) small{font-size:8px}
+.mobile-landscape #mixer{padding:6px}
+.mobile-landscape #mixer .sectionhead{display:flex;gap:6px;align-items:center}
+.mobile-landscape #mixer .sectionhead>div:first-child{display:none}
+.mobile-landscape #mixer .transport{display:flex;flex:1;gap:4px;padding:4px}
+.mobile-landscape #mixer .transport button{flex:1;padding:7px 3px;font-size:8px}
+.mobile-landscape #mixer .timeline{margin:5px 0;padding:6px}
+.mobile-landscape #mixer .master{grid-template-columns:1.1fr 1fr 1fr .7fr;padding:5px;gap:6px;margin:5px 0}
+.mobile-landscape #mixer .master>div:first-child{grid-column:auto}
+.mobile-landscape #mixer .sidechain{grid-template-columns:1.2fr auto 1fr 1fr;padding:5px;gap:6px;margin:5px 0}
+.mobile-landscape #mixer .sidechain>div:first-child{grid-column:auto}
+.mobile-landscape #mixer .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:3px}
+.mobile-landscape #mixer .track{width:100%;min-width:0;max-width:none;padding:5px}
+.mobile-landscape #mixer .track-top{padding-bottom:4px}
+.mobile-landscape #mixer .track-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}
+.mobile-landscape #mixer .ctrl{padding:4px}
+.mobile-landscape #mixer .ctrl:has(input.vol){min-height:92px}
+.mobile-landscape #mixer .ctrl input.vol{height:55px;width:25px;margin:2px auto}
+.mobile-landscape #mixer .channel-visuals{display:none}
+.mobile-landscape #mixer .automation{margin-top:4px;padding-top:4px}
+.mobile-landscape #mixer .legend,.mobile-landscape #mixer .export{display:none}
+.mobile-landscape #mixer .console-help{max-width:none;margin:4px 0;padding:6px}
+@media (orientation:landscape) and (max-height:520px){
+ .mobile-landscape .game-screen{min-height:100dvh}
+ .mobile-landscape #mixer .track-controls .ctrl:not(:has(input.vol)){padding:3px}
+ .mobile-landscape #mixer .track-controls .ctrl label{font-size:7px;min-height:18px}
+ .mobile-landscape #mixer .track-controls input[type=range]{margin-top:2px}
+}

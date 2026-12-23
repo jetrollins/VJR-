@@ -133,3 +133,33 @@ $('gain-check').onclick=()=>{const m=window._sz;if(!m||!m.metered){$('gain-resul
  close.addEventListener('click',()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.classList.remove('active')});
  panel.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.help)));
 })();
+
+
+/* RESPONSIVE DEVICE MODE — update on rotation and viewport changes */
+(function(){
+ const root=document.documentElement;
+ const studio=document.getElementById('studio-screen');
+ const toolbar=document.querySelector('.studio-toolbar');
+ let badge=document.getElementById('device-mode');
+ if(!badge&&toolbar){
+  badge=document.createElement('span');
+  badge.id='device-mode';
+  badge.className='device-mode';
+  badge.setAttribute('aria-live','polite');
+  toolbar.appendChild(badge);
+ }
+ function update(){
+  const coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+  const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+  const mobile=!!(coarse||touch)&&Math.min(window.screen.width,window.screen.height)<=900;
+  const landscape=window.matchMedia?window.matchMedia('(orientation:landscape)').matches:window.innerWidth>window.innerHeight;
+  root.classList.toggle('mobile-device',mobile);
+  root.classList.toggle('mobile-landscape',mobile&&landscape);
+  root.classList.toggle('mobile-portrait',mobile&&!landscape);
+  if(badge)badge.textContent=mobile?(landscape?'MOBILE · LANDSCAPE':'MOBILE · PORTRAIT'):'DESKTOP MODE';
+ }
+ update();
+ window.addEventListener('resize',update,{passive:true});
+ window.addEventListener('orientationchange',()=>setTimeout(update,120),{passive:true});
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',update,{passive:true});
+})();
