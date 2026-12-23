@@ -56,7 +56,30 @@ showLesson();
 
 
 /* WORLD 02 — practical EQ lab, linked to the pad channel's real peaking EQ */
-function audioCheck(){try{setup();ac.resume().then(()=>{if(ac.state!=='running')throw new Error('Browser kept audio suspended');const osc=ac.createOscillator(),g=ac.createGain();osc.type='sine';osc.frequency.value=440;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.03);g.gain.setValueAtTime(.12,ac.currentTime+.35);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.55);osc.connect(g);g.connect(ac.destination);osc.start();osc.stop(ac.currentTime+.6);$('status').textContent='AUDIO CHECK PLAYED · IF YOU HEARD THE TONE, BROWSER AUDIO IS WORKING';}).catch(e=>$('status').textContent='AUDIO CHECK FAILED · '+e.message)}catch(e){$('status').textContent='AUDIO CHECK FAILED · '+e.message}}
+function audioCheck(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)throw new Error('Web Audio is not supported in this browser.');
+  if(!ac)ac=new AudioCtx();
+  // Call resume and start the oscillator directly inside the tap gesture.
+  const resume=ac.resume();
+  const osc=ac.createOscillator(),gain=ac.createGain();
+  osc.type='sine';osc.frequency.value=440;
+  gain.gain.value=0.0001;
+  osc.connect(gain);gain.connect(ac.destination);
+  const now=ac.currentTime;
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(0.18,now+0.08);
+  gain.gain.setValueAtTime(0.18,now+0.65);
+  gain.gain.linearRampToValueAtTime(0.0001,now+0.8);
+  osc.start(now);osc.stop(now+0.85);
+  $('status').textContent='TEST TONE TRIGGERED · AUDIO CONTEXT: '+ac.state.toUpperCase();
+  Promise.resolve(resume).then(()=>{
+   $('status').textContent='TEST TONE SENT TO SPEAKERS · AUDIO CONTEXT: '+ac.state.toUpperCase();
+  }).catch(e=>{$('status').textContent='AUDIO RESUME FAILED · '+e.message});
+  osc.onended=()=>{gain.disconnect();osc.disconnect()};
+ }catch(e){$('status').textContent='AUDIO CHECK FAILED · '+e.message}
+}
 $('audio-check').onclick=audioCheck;
 function syncEqLab(){const s=S[4];$('eq-lab-freq').value=s.freq;$('eq-lab-freq-val').textContent=Math.round(s.freq)+' Hz';$('eq-lab-gain').value=s.gain;$('eq-lab-gain-val').textContent=s.gain.toFixed(1)+' dB';$('eq-lab-q').value=s.q;$('eq-lab-q-val').textContent=s.q.toFixed(1);$('eq-lab-bypass').textContent=eqLabBypass?'EQ · BYPASSED':'EQ · ACTIVE';$('eq-lab-bypass').classList.toggle('active',eqLabBypass);if(ac){nodes[4].eq.gain.setTargetAtTime(eqLabBypass?0:s.gain,ac.currentTime,.02)}}
 function updateEqLab(){const s=S[4];s.freq=+$('eq-lab-freq').value;s.gain=+$('eq-lab-gain').value;s.q=+$('eq-lab-q').value;$('eq-lab-freq-val').textContent=Math.round(s.freq)+' Hz';$('eq-lab-gain-val').textContent=s.gain.toFixed(1)+' dB';$('eq-lab-q-val').textContent=s.q.toFixed(1);const card=document.querySelector('.track[data-track="4"]');if(card){for(const k of ['freq','gain','q']){card.querySelector('.'+k).value=s[k];card.querySelector('.'+k).parentNode.querySelector('output').textContent=k==='freq'?Math.round(s[k])+' Hz':k==='gain'?s[k]+' dB':s[k].toFixed(1)}}draw(card.querySelector('canvas'),s);if(ac){nodes[4].eq.frequency.setTargetAtTime(s.freq,ac.currentTime,.02);nodes[4].eq.Q.setTargetAtTime(s.q,ac.currentTime,.02);nodes[4].eq.gain.setTargetAtTime(eqLabBypass?0:s.gain,ac.currentTime,.02)}}
