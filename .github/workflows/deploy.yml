@@ -29,8 +29,8 @@ jobs:
           curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_HATS.m4a' -o /tmp/hats.m4a
           curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_SY%20BASS.m4a' -o /tmp/bass.m4a
           curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_MELODY%20PAD.m4a' -o /tmp/pad.m4a
-          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_VOX%20LEAD.m4a' -o /tmp/vocal.m4a
-          for stem in kick breakbeat hats bass pad vocal; do
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_MINILOGUE_SYNTH.m4a' -o /tmp/minilogue.m4a
+          for stem in kick breakbeat hats bass pad minilogue; do
             ffmpeg -y -v error -i "/tmp/${stem}.m4a" -codec:a libmp3lame -b:a 160k "assets/audio/${stem}.mp3"
           done
       - name: Configure Pages
