@@ -19,6 +19,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare real Lithium multitracks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p assets/audio
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_KICK.m4a' -o /tmp/kick.m4a
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_BREAK%20BEAT.m4a' -o /tmp/breakbeat.m4a
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_HATS.m4a' -o /tmp/hats.m4a
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_SY%20BASS.m4a' -o /tmp/bass.m4a
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_MELODY%20PAD.m4a' -o /tmp/pad.m4a
+          curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_VOX%20LEAD.m4a' -o /tmp/vocal.m4a
+          for stem in kick breakbeat hats bass pad vocal; do
+            ffmpeg -y -v error -i "/tmp/${stem}.m4a" -codec:a libmp3lame -b:a 160k "assets/audio/${stem}.mp3"
+          done
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
