@@ -1,13 +1,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const stemBase='https://lithium.ichbinsoftware.com/';
+const stemBase='assets/audio/';
 const stemFiles=[
- ['Kick','DRUMS','2.Lithium_Stem_KICK.m4a'],
- ['Breakbeat','DRUMS','2.Lithium_Stem_BREAK BEAT.m4a'],
- ['Hi-hats','DRUMS','2.Lithium_Stem_HATS.m4a'],
- ['Synth bass','LOW END','2.Lithium_Stem_SY BASS.m4a'],
- ['Melody pad','HARMONY','2.Lithium_Stem_MELODY PAD.m4a'],
- ['Lead vocal','VOCALS','2.Lithium_Stem_VOX LEAD.m4a']
+ ['Kick','DRUMS','kick.mp3'],
+ ['Breakbeat','DRUMS','breakbeat.mp3'],
+ ['Hi-hats','DRUMS','hats.mp3'],
+ ['Synth bass','LOW END','bass.mp3'],
+ ['Melody pad','HARMONY','pad.mp3'],
+ ['Lead vocal','VOCALS','vocal.mp3']
 ];
 const specs=stemFiles.map(x=>[x[0],x[1]]);
 
@@ -19,8 +19,8 @@ function rank(){return xp>=900?'ELITE':xp>=650?'MASTER':xp>=450?'LEAD':xp>=300?'
 function hud(){ $('xp').textContent=String(xp).padStart(3,'0');$('rank').textContent=rank();try{localStorage.setItem('studio-zero-progress',JSON.stringify({xp,done}))}catch{} }
 async function makeAudio(){
  const loaded=await Promise.all(stemFiles.map(async item=>{
-  const url=stemBase+encodeURIComponent(item[2]);
-  const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+  const url=stemBase+item[2];
+  const response=await fetch(url,{cache:'force-cache'});
   if(!response.ok)throw new Error('Could not load '+item[0]+' stem (HTTP '+response.status+').');
   return await ac.decodeAudioData(await response.arrayBuffer());
  }));
