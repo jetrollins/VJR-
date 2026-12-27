@@ -228,3 +228,45 @@
 #mixer .advanced .gr-value{font-size:8px}
 @media(max-width:760px){#mixer .tracks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:7px}#mixer .track{flex:0 0 min(72vw,230px);scroll-snap-align:start}}
 @media(max-width:620px){.mobile-portrait #mixer .tracks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.mobile-portrait #mixer .track{flex:0 0 min(72vw,230px);width:auto;max-width:none;padding:8px 6px}.mobile-portrait #mixer .ctrl:has(input.vol){min-height:0}.mobile-portrait #mixer .ctrl input.vol{height:22px;width:100%;margin:5px 0 0}}
+
+/* SIX-UP VERTICAL CHANNEL DESK — rotary EQ/pan, long-throw level faders */
+#mixer .tracks{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;padding:5px 0!important}
+#mixer .track{width:auto!important;min-width:0!important;max-width:none!important;flex:initial!important;padding:5px 3px!important;scroll-snap-align:none}
+#mixer .track-top{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding-bottom:5px!important;margin-bottom:4px!important;text-align:center}
+#mixer .track-name{font-size:clamp(7px,1.4vw,10px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+#mixer .track-name em{font-size:7px!important;line-height:1.1}
+#mixer .channel-number{width:17px;height:17px;margin:0 2px 2px 0;font-size:8px}
+#mixer .track-buttons{margin:0!important;gap:3px!important}
+#mixer .tinybtn{min-width:19px;padding:4px 5px!important;font-size:8px!important}
+#mixer .peak-label{font-size:7px!important;gap:2px;flex-direction:column;align-items:center;margin:3px 0 2px}
+#mixer .peak-label output{font-size:7px}
+#mixer .peak-meter{height:5px;margin:0 0 5px}
+#mixer .track-controls{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0!important}
+#mixer .ctrl{min-width:0;padding:3px 2px!important;text-align:center}
+#mixer .ctrl label{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:7px!important;min-height:0!important;line-height:1.1}
+#mixer .ctrl output{font-size:7px!important;white-space:nowrap}
+#mixer .ctrl:has(input.vol){order:0!important;min-height:0!important;height:116px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:5px 2px!important}
+#mixer .ctrl input.vol{appearance:slider-vertical!important;-webkit-appearance:slider-vertical!important;writing-mode:vertical-lr!important;direction:rtl!important;width:24px!important;height:82px!important;margin:3px auto!important;touch-action:pan-y!important;accent-color:#d5c27a}
+#mixer .dial-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+#mixer .dial-row>.ctrl{padding:3px 1px!important}
+#mixer .dial{--angle:0deg;position:relative;width:clamp(24px,5.2vw,38px);height:clamp(24px,5.2vw,38px);margin:3px auto 1px;border-radius:50%;border:2px solid #9ba7aa;background:radial-gradient(circle at 35% 28%,#6b777c 0,#3b454a 34%,#1a2227 72%,#0e1418 100%);box-shadow:inset 0 2px 4px #aab4b8,0 2px 3px #080c0e;touch-action:none}
+#mixer .dial:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid #778388;opacity:.65}
+#mixer .dial i{position:absolute;z-index:2;left:calc(50% - 1px);top:4px;width:2px;height:8px;border-radius:2px;background:#f5e4a2;transform-origin:50% calc((clamp(24px,5.2vw,38px) / 2) - 4px);transform:rotate(var(--angle))}
+#mixer .dial input{position:absolute;inset:-7px;width:calc(100% + 14px)!important;height:calc(100% + 14px)!important;margin:0!important;opacity:0;pointer-events:none}
+#mixer .eq-label{font-size:7px;padding:4px 0 2px;letter-spacing:.3px}
+#mixer .advanced{margin-top:4px;padding-top:4px}
+#mixer .advanced summary{font-size:7px;padding:6px 1px;line-height:1.2}
+#mixer .advanced-grid{grid-template-columns:1fr!important;gap:3px}
+#mixer .advanced .ctrl label{font-size:7px!important}
+#mixer .advanced .eq-wrap{display:none}
+#mixer .advanced .automation{font-size:7px}
+#mixer .advanced .gr-meter{height:4px}
+#mixer .advanced .gr-value{font-size:7px}
+@media(max-width:620px){
+ .mobile-device #mixer .tracks,.mobile-portrait #mixer .tracks,.mobile-landscape #mixer .tracks{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;overflow:visible!important;gap:3px!important}
+ .mobile-device #mixer .track,.mobile-portrait #mixer .track,.mobile-landscape #mixer .track{width:auto!important;min-width:0!important;max-width:none!important;flex:initial!important;padding:4px 2px!important}
+ .mobile-portrait #mixer .ctrl:has(input.vol),.mobile-device #mixer .ctrl:has(input.vol){min-height:0!important;height:105px!important}
+ .mobile-portrait #mixer .ctrl input.vol,.mobile-device #mixer .ctrl input.vol{height:74px!important;width:20px!important}
+ .mobile-portrait #mixer .dial,.mobile-device #mixer .dial{width:24px;height:24px}
+ .mobile-portrait #mixer .dial i,.mobile-device #mixer .dial i{height:6px;top:3px;transform-origin:50% 9px}
+}
