@@ -32,6 +32,10 @@ jobs:
           curl -fL --retry 3 'https://lithium.ichbinsoftware.com/2.Lithium_Stem_MINILOGUE_SYNTH.m4a' -o /tmp/minilogue.m4a
           for stem in kick breakbeat hats bass pad minilogue; do
             ffmpeg -y -v error -i "/tmp/${stem}.m4a" -codec:a libmp3lame -b:a 160k "assets/audio/${stem}.mp3"
+            test -s "assets/audio/${stem}.mp3"
+            echo "===== STEM DIAGNOSTIC: ${stem} ====="
+            ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 "assets/audio/${stem}.mp3"
+            ffmpeg -hide_banner -i "assets/audio/${stem}.mp3" -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'
           done
       - name: Configure Pages
         uses: actions/configure-pages@v5
